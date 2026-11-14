@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "migration-guard-skill",
+  "description": "Stop a database migration from taking production down or losing data: lint SQL migrations, plan zero-downtime rollouts, snapshot and diff the schema, and plan rollbacks.",
+  "owner": { "name": "Vivek Bhange", "url": "https://github.com/vivekbhange-hub" },
+  "plugins": [
+    {
+      "name": "migration-guard-skill",
+      "description": "Five skills and two agents that lint PostgreSQL and MySQL migrations with 24 rules, write expand/migrate/contract plans, replay DDL into a schema snapshot and ER diagram, diff schemas against the code that uses them, and draft honest rollback plans.",
+      "source": "./",
+      "category": "development",
+      "homepage": "https://github.com/vivekbhange-hub/migration-guard-skill"
+    }
+  ]
+}

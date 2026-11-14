@@ -1,0 +1,20 @@
+{
+  "name": "migration-guard-skill",
+  "description": "Review the migration before the migration reviews you. Lints SQL migrations for locks, table rewrites and data loss, plans zero-downtime rollouts, snapshots the schema, diffs it against the code that uses it, and writes honest rollback plans.",
+  "version": "1.0.0",
+  "author": { "name": "Vivek Bhange", "url": "https://github.com/vivekbhange-hub" },
+  "homepage": "https://github.com/vivekbhange-hub/migration-guard-skill",
+  "repository": "https://github.com/vivekbhange-hub/migration-guard-skill",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "claude-skills",
+    "database-migrations",
+    "postgresql",
+    "mysql",
+    "zero-downtime",
+    "schema-diff",
+    "sql-lint",
+    "rollback"
+  ]
+}

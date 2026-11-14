@@ -1,0 +1,27 @@
+erDiagram
+    customers {
+        bigint id PK
+        text email UK
+        timestamptz created_at
+        text display_name
+    }
+    order_items {
+        bigint id PK
+        bigint order_id FK
+        varchar(40) sku
+        integer quantity
+        integer unit_price_cents
+    }
+    orders {
+        bigint id PK
+        bigint customer_id FK
+        order_status status
+        bigint amount_cents
+        timestamptz placed_at
+        text shipping_address
+        uuid tracking_code UK
+        text note
+        text currency
+    }
+    customers ||--o{ orders : "customer_id"
+    orders ||--o{ order_items : "order_id"

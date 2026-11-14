@@ -1,0 +1,240 @@
+{
+  "dialect": "postgres",
+  "enums": {
+    "order_status": [
+      "pending",
+      "paid",
+      "shipped"
+    ]
+  },
+  "files": [
+    "examples/migrations/0001_create_customers.sql",
+    "examples/migrations/0002_create_orders.sql",
+    "examples/migrations/0003_index_orders_customer.sql",
+    "examples/migrations/0004_add_shipping_columns.sql",
+    "examples/migrations/0005_add_notes_and_item_fk.sql",
+    "examples/migrations/0006_rename_total.sql",
+    "examples/migrations/0007_split_customer_name.sql",
+    "examples/migrations/0008_require_display_name.sql"
+  ],
+  "ignored": {
+    "SET": 3,
+    "UPDATE": 1
+  },
+  "not_understood": [],
+  "statements": {
+    "applied": 19,
+    "ignored": 4,
+    "not_understood": 0,
+    "total": 23
+  },
+  "tables": {
+    "customers": {
+      "checks": [],
+      "columns": [
+        {
+          "default": null,
+          "generated": "serial",
+          "name": "id",
+          "nullable": false,
+          "type": "bigint"
+        },
+        {
+          "default": null,
+          "name": "email",
+          "nullable": false,
+          "type": "text"
+        },
+        {
+          "default": "now()",
+          "name": "created_at",
+          "nullable": false,
+          "type": "timestamptz"
+        },
+        {
+          "default": null,
+          "name": "display_name",
+          "nullable": false,
+          "type": "text"
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "columns": [
+            "email"
+          ],
+          "method": null,
+          "name": "customers_email_key",
+          "unique": true,
+          "where": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "unique": []
+    },
+    "order_items": {
+      "checks": [],
+      "columns": [
+        {
+          "default": null,
+          "generated": "serial",
+          "name": "id",
+          "nullable": false,
+          "type": "bigint"
+        },
+        {
+          "default": null,
+          "name": "order_id",
+          "nullable": false,
+          "type": "bigint"
+        },
+        {
+          "default": null,
+          "name": "sku",
+          "nullable": false,
+          "type": "varchar(40)"
+        },
+        {
+          "default": "1",
+          "name": "quantity",
+          "nullable": false,
+          "type": "integer"
+        },
+        {
+          "default": null,
+          "name": "unit_price_cents",
+          "nullable": false,
+          "type": "integer"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "order_id"
+          ],
+          "name": "order_items_order_id_fkey",
+          "on_delete": null,
+          "on_update": null,
+          "ref_columns": [
+            "id"
+          ],
+          "ref_table": "orders"
+        }
+      ],
+      "indexes": [],
+      "primary_key": [
+        "id"
+      ],
+      "unique": []
+    },
+    "orders": {
+      "checks": [],
+      "columns": [
+        {
+          "default": null,
+          "generated": "serial",
+          "name": "id",
+          "nullable": false,
+          "type": "bigint"
+        },
+        {
+          "default": null,
+          "name": "customer_id",
+          "nullable": false,
+          "type": "bigint"
+        },
+        {
+          "default": "'pending'",
+          "name": "status",
+          "nullable": false,
+          "type": "order_status"
+        },
+        {
+          "default": null,
+          "name": "amount_cents",
+          "nullable": false,
+          "type": "bigint"
+        },
+        {
+          "default": "now()",
+          "name": "placed_at",
+          "nullable": false,
+          "type": "timestamptz"
+        },
+        {
+          "default": null,
+          "name": "shipping_address",
+          "nullable": false,
+          "type": "text"
+        },
+        {
+          "default": "gen_random_uuid()",
+          "name": "tracking_code",
+          "nullable": false,
+          "type": "uuid"
+        },
+        {
+          "default": null,
+          "name": "note",
+          "nullable": true,
+          "type": "text"
+        },
+        {
+          "default": "'USD'",
+          "name": "currency",
+          "nullable": false,
+          "type": "text"
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "customer_id"
+          ],
+          "name": "orders_customer_id_fkey",
+          "on_delete": null,
+          "on_update": null,
+          "ref_columns": [
+            "id"
+          ],
+          "ref_table": "customers"
+        }
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "customer_id"
+          ],
+          "method": null,
+          "name": "idx_orders_customer_id",
+          "unique": false,
+          "where": null
+        },
+        {
+          "columns": [
+            "placed_at"
+          ],
+          "method": null,
+          "name": "idx_orders_placed_at",
+          "unique": false,
+          "where": null
+        }
+      ],
+      "primary_key": [
+        "id"
+      ],
+      "unique": [
+        {
+          "columns": [
+            "tracking_code"
+          ],
+          "name": "orders_tracking_code_key"
+        }
+      ]
+    }
+  },
+  "tool": "migguard ddl_schema"
+}
