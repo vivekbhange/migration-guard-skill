@@ -193,6 +193,12 @@ prints advice; it never connects to a database or runs SQL, and the skills tell 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Run the tests with
 `python -m unittest discover -s tests -v`.
 
+## Author
+
+Built by [Vivek Bhange](https://vivekbhange.tech), Full-Stack AI Engineer.
+See this project on my portfolio: https://vivekbhange.tech/projects/migration-guard-skill/
+More open-source skill packs: https://vivekbhange.tech/projects/
+
 ## License
 
 MIT © 2026 Vivek Bhange. See [LICENSE](LICENSE).

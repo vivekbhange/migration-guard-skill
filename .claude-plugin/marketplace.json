@@ -2,7 +2,7 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "migration-guard-skill",
   "description": "Stop a database migration from taking production down or losing data: lint SQL migrations, plan zero-downtime rollouts, snapshot and diff the schema, and plan rollbacks.",
-  "owner": { "name": "Vivek Bhange", "url": "https://github.com/vivekbhange-hub" },
+  "owner": { "name": "Vivek Bhange", "url": "https://vivekbhange.tech" },
   "plugins": [
     {
       "name": "migration-guard-skill",
