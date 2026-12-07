@@ -4,6 +4,10 @@ on:
   push:
   pull_request:
 
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     strategy:
@@ -14,6 +18,12 @@ jobs:
         exclude:
           - os: ubuntu-latest
             python: "3.9"
+          # One macOS job per push: a free account runs at most 5 macOS jobs at once,
+          # and queued ones get cancelled when GitHub is short of Mac runners.
+          - os: macos-latest
+            python: "3.9"
+          - os: macos-latest
+            python: "3.12"
         include:
           - os: ubuntu-24.04
             python: "3.9"
