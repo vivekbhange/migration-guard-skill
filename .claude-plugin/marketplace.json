@@ -9,7 +9,7 @@
       "description": "Five skills and two agents that lint PostgreSQL and MySQL migrations with 24 rules, write expand/migrate/contract plans, replay DDL into a schema snapshot and ER diagram, diff schemas against the code that uses them, and draft honest rollback plans.",
       "source": "./",
       "category": "development",
-      "homepage": "https://github.com/vivekbhange-hub/migration-guard-skill"
+      "homepage": "https://github.com/vivekbhange/migration-guard-skill"
     }
   ]
 }

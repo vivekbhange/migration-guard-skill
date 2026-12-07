@@ -36,7 +36,7 @@ output is deterministic: the same migrations produce the same report.
 ## Install
 
 ```
-/plugin marketplace add vivekbhange-hub/migration-guard-skill
+/plugin marketplace add vivekbhange/migration-guard-skill
 /plugin install migration-guard-skill@migration-guard-skill
 ```
 

@@ -154,8 +154,8 @@ class ManifestTests(unittest.TestCase):
         self.assertRegex(data["version"], r"^\d+\.\d+\.\d+$")
         self.assertEqual(data["license"], "MIT")
         self.assertEqual(data["author"]["name"], "Vivek Bhange")
-        self.assertEqual(data["homepage"], f"https://github.com/vivekbhange-hub/{REPO_NAME}")
-        self.assertEqual(data["repository"], f"https://github.com/vivekbhange-hub/{REPO_NAME}")
+        self.assertEqual(data["homepage"], f"https://github.com/vivekbhange/{REPO_NAME}")
+        self.assertEqual(data["repository"], f"https://github.com/vivekbhange/{REPO_NAME}")
         self.assertTrue(6 <= len(data["keywords"]) <= 10)
         self.assertIn("claude-code", data["keywords"])
         self.assertIn("claude-skills", data["keywords"])
@@ -181,7 +181,7 @@ class DocsTests(unittest.TestCase):
             self.assertIn(d.name, self.readme)
         for f in agent_files():
             self.assertIn(f.stem, self.readme)
-        self.assertIn(f"/plugin marketplace add vivekbhange-hub/{REPO_NAME}", self.readme)
+        self.assertIn(f"/plugin marketplace add vivekbhange/{REPO_NAME}", self.readme)
         self.assertIn(f"/plugin install {REPO_NAME}@{REPO_NAME}", self.readme)
         self.assertIn("Review the migration before the migration reviews you.", self.readme)
 
